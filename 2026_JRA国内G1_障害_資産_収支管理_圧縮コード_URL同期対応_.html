@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 JRA国内G1・障害 資産＆収支管理（圧縮コード＆URL同期対応）</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #14284b;
+      --navy-dark: #0c1a33;
+      --navy-light: #224075;
+      --slate: #475569;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --gold-border: #fde68a;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --jump: #0f766e;
+      --jump-bg: #f0fdfa;
+      --jump-border: #99f6e4;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-plus { color: var(--emerald); }
+    .text-minus { color: var(--rose); }
+    .text-gold { color: var(--gold); }
+    .text-navy { color: var(--navy); }
+    .text-jump { color: var(--jump); }
+    .text-muted { color: var(--muted); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Banners */
+    .top-banner {
+      font-size: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid transparent;
+    }
+    .top-banner.sample {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: #92400e;
+    }
+    .top-banner.url-restore {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+    .banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 0 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .header-title h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    /* Save Status Bar in Header */
+    .save-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+    }
+    .save-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+    .save-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover:not(:disabled) { background: #b45309; }
+    .btn-danger { background: var(--rose); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--navy); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.23); }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-warn { background: var(--gold-bg); color: var(--gold); border-color: var(--gold-border); }
+    .badge-danger { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); }
+    .badge-flat { background: #eff6ff; color: var(--navy); border-color: #bfdbfe; }
+    .badge-jump { background: var(--jump-bg); color: var(--jump); border-color: var(--jump-border); }
+    .badge-gray { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .badge-light { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+
+    /* Top 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-card.kpi-danger { background: rgba(220, 38, 38, 0.28); border-color: rgba(254, 202, 202, 0.55); }
+    .kpi-card.kpi-warn { background: rgba(217, 119, 6, 0.26); border-color: rgba(253, 230, 138, 0.55); }
+    .kpi-label { font-size: 11px; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 21px; font-weight: 700; margin-top: 5px; color: #fff; }
+    .kpi-sub { font-size: 11px; color: #e2e8f0; margin-top: 4px; }
+
+    /* Sticky Tabs */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .tabs-inner { display: flex; gap: 6px; overflow-x: auto; padding: 9px 0; }
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { background: var(--bg); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: #fff; box-shadow: 0 1px 3px rgba(20, 40, 75, 0.28); }
+
+    /* Main Layout */
+    main { padding: 16px 0 48px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--navy-dark); display: flex; align-items: center; gap: 8px; }
+    .title-bar { width: 4px; height: 16px; background: var(--navy); border-radius: 2px; display: inline-block; }
+    .title-bar.emerald { background: var(--emerald); }
+    .title-bar.gold { background: var(--gold); }
+    .title-bar.jump { background: var(--jump); }
+
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
+    .col-2 { grid-column: span 2; }
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .col-2, .col-3, .col-4, .col-6, .col-8 { grid-column: span 12; }
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 1080px) { .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-4, .grid-5 { grid-template-columns: 1fr; } }
+
+    /* Inputs */
+    label.fl { display: block; font-size: 11px; font-weight: 700; color: var(--slate); margin-bottom: 3px; }
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(20, 40, 75, 0.12);
+    }
+    input:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+    .input-sm { padding: 5px 6px !important; font-size: 12px !important; }
+    .input-money {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: var(--navy-dark);
+      font-weight: 700;
+      text-align: right;
+    }
+    .input-money:focus { background: #fff; border-color: var(--navy); }
+    .input-money.over { background: var(--rose-bg); border-color: #f87171; color: #991b1b; }
+
+    /* Chips & Segmented */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover { background: #eff6ff; border-color: var(--navy); }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip.active-jump { background: var(--jump); color: #fff; border-color: var(--jump); }
+    .chip.active-danger { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .seg-group { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: var(--radius-sm); gap: 3px; flex-wrap: wrap; }
+    .seg-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .seg-btn.active { background: #fff; color: var(--navy-dark); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 1060px; }
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      padding: 9px 8px;
+      text-align: left;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    thead th.text-right { text-align: right; }
+    thead th.text-center { text-align: center; }
+    tbody td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.row-danger { background: var(--rose-bg); }
+    tbody tr.row-arima { background: #fffdf2; }
+    tbody tr.row-jump { background: #f7fffe; }
+    tbody tr.row-skip { background: #f1f5f9; color: #94a3b8; }
+    tfoot td { background: #eff6ff; color: var(--navy-dark); font-weight: 700; padding: 9px 8px; border-top: 2px solid var(--navy); }
+
+    .cap-hint { font-size: 10px; color: var(--muted); margin-top: 2px; text-align: right; }
+    .cap-hint.over { color: var(--rose); font-weight: 700; }
+
+    /* Stat Mini Cards */
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+    }
+    .stat-box .sl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-box .sv { font-size: 17px; font-weight: 700; margin-top: 3px; color: var(--navy-dark); }
+    .stat-box .ss { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* SVG & Progress */
+    .svg-box { width: 100%; overflow-x: auto; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; }
+    .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .bar-row { display: grid; grid-template-columns: 125px 1fr 62px; align-items: center; gap: 8px; font-size: 11.5px; margin-bottom: 6px; }
+    .bar-track { height: 14px; background: #e2e8f0; border-radius: 4px; overflow: hidden; position: relative; }
+    .bar-val { height: 100%; border-radius: 4px; }
+
+    /* Toggle & Rules */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); cursor: pointer; flex-shrink: 0; }
+
+    .rule-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px; }
+    .rule-card h4 { font-size: 13px; color: var(--navy-dark); margin: 6px 0 4px; }
+    .rule-card p { font-size: 12px; color: #475569; line-height: 1.55; }
+
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+
+    /* Code Box in Sync Modal */
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      word-break: break-all;
+      max-height: 105px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+    .sync-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .sync-section h4 { font-size: 13.5px; color: var(--navy-dark); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .alert { padding: 9px 12px; border-radius: var(--radius-sm); font-size: 12px; border: 1px solid transparent; }
+    .alert-ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: #065f46; }
+    .alert-warn { background: var(--gold-bg); border-color: var(--gold-border); color: #92400e; }
+    .alert-danger { background: var(--rose-bg); border-color: var(--rose-border); color: #991b1b; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+      padding: 18px 20px;
+    }
+    .modal-panel.sm { max-width: 460px; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    /* Toast & Tooltip */
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 260; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--emerald);
+    }
+    .toast.warn { border-left-color: var(--gold); }
+    .toast.danger { border-left-color: var(--rose); }
+
+    .svg-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--navy-dark);
+      color: #fff;
+      font-size: 11.5px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      display: none;
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+
+    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 18px 14px 30px; border-top: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+
+  <div id="svg-tooltip" class="svg-tooltip"></div>
+
+  <!-- URL Restored Banner -->
+  <div id="url-restore-banner" class="top-banner url-restore hidden">
+    <div class="container banner-inner">
+      <span><strong>URLからデータを復元しました</strong>（ブックマーク／共有URLのデータを自動適用済みです）</span>
+      <button type="button" class="btn btn-outline btn-xs" onclick="undoUrlRestore()">直前の端末データへ元に戻す</button>
+    </div>
+  </div>
+
+  <!-- Sample Notice Banner -->
+  <div id="sample-banner" class="top-banner sample hidden">
+    <div class="container banner-inner">
+      <span><strong>2026年春のサンプル実績を表示中</strong>（グラフ・高度分析・圧縮テキスト保存をすぐにお試しいただけます）</span>
+      <button type="button" class="btn btn-gold btn-xs" onclick="openConfirmModal('resetProd')">サンプルを消して本番用にリセット</button>
+    </div>
+  </div>
+
+  <!-- Executive Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-title">
+          <h1>
+            <span>2026 JRA国内G1・障害 資産＆収支管理</span>
+            <span class="badge badge-light">圧縮コード＆URL同期</span>
+          </h1>
+          <div class="header-sub">
+            投資額と回収額だけで管理するシンプル設計 ／ 全34戦プリセット＋追加入力ゼロの高度分析
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="copyRecoveryCodeQuick()">復元コードコピー</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" onclick="openSyncModal()">保存・同期 / 復元</button>
+        </div>
+      </div>
+
+      <!-- Persistent Save Status Bar -->
+      <div class="save-bar">
+        <div class="save-bar-left">
+          <span id="ls-save-time" class="tabular-nums">自動保存: —</span>
+          <span id="backup-status-badge" class="badge badge-ok">バックアップ済</span>
+          <span id="code-len-pill" class="text-muted tabular-nums" style="color:#cbd5e1;">復元コード: —文字</span>
+        </div>
+        <div class="save-bar-right">
+          <button type="button" class="btn btn-ghost-light btn-xs" onclick="copyShareUrlQuick()">同期URLコピー</button>
+          <button type="button" class="btn btn-ghost-light btn-xs" onclick="openConfirmModal('resetProd')">本番用リセット</button>
+        </div>
+      </div>
+
+      <!-- Top 4 KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>① 現在バンクロール残高</span>
+            <span id="kpi1-pct" class="badge badge-light tabular-nums">0.0%</span>
+          </div>
+          <div id="kpi1-val" class="kpi-value tabular-nums">¥700,000</div>
+          <div id="kpi1-sub" class="kpi-sub tabular-nums">期首元本 ¥700,000（入出金 ¥0）</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>② 年間純損益</span>
+            <span id="kpi2-roi" class="badge badge-light tabular-nums">ROI —</span>
+          </div>
+          <div id="kpi2-val" class="kpi-value tabular-nums">¥0</div>
+          <div id="kpi2-sub" class="kpi-sub tabular-nums">累計回収 ¥0（0勝 / 0敗）</div>
+        </div>
+
+        <div id="kpi3-card" class="kpi-card">
+          <div class="kpi-label">
+            <span>③ 年間総投資額</span>
+            <span id="kpi3-viol" class="badge badge-ok tabular-nums">違反 0件</span>
+          </div>
+          <div id="kpi3-val" class="kpi-value tabular-nums">¥0</div>
+          <div id="kpi3-sub" class="kpi-sub tabular-nums">確定 0戦 / 全34戦</div>
+        </div>
+
+        <div id="kpi4-card" class="kpi-card">
+          <div class="kpi-label">
+            <span>④ 有馬記念特例枠</span>
+            <span id="kpi4-badge" class="badge badge-ok">20万円解放中</span>
+          </div>
+          <div id="kpi4-val" class="kpi-value tabular-nums">上限 ¥200,000</div>
+          <div id="kpi4-sub" class="kpi-sub tabular-nums">有馬以外損益: ¥0（-30万基準）</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky 4 Navigation Tabs -->
+  <nav class="nav-tabs">
+    <div class="container">
+      <div class="tabs-inner" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')">① 収支台帳（投資・回収）</button>
+        <button type="button" class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">② 推移グラフ＆自動分析</button>
+        <button type="button" class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">③ バンクロール＆リスク試算</button>
+        <button type="button" class="tab-btn" data-tab="tab4" onclick="switchTab('tab4')">④ 資金規律・ルール設定</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 収支台帳（投資・回収） ==================== -->
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar"></span>2026年 収支台帳（投資額・回収額のみ入力）</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAddRaceModal()">＋ カスタムレース追加</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input type="text" id="t1-search" placeholder="レース名・競馬場・メモで検索..." style="flex:1;min-width:190px;" oninput="renderTab1(computeAll())" />
+          </div>
+          <div id="t1-cat-chips" class="chip-row"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:82px;">開催日</th>
+                <th style="min-width:195px;">レース名・条件</th>
+                <th style="width:108px;">参戦区分</th>
+                <th style="width:88px;">状態</th>
+                <th class="text-right" style="width:126px;">投資額（円）</th>
+                <th class="text-right" style="width:126px;">回収額（円）</th>
+                <th class="text-right" style="width:102px;">純損益</th>
+                <th class="text-right" style="width:74px;">ROI</th>
+                <th class="text-center" style="width:126px;">ルール判定</th>
+                <th style="min-width:155px;">メモ</th>
+                <th class="text-center" style="width:52px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="t1-tbody"></tbody>
+            <tfoot id="t1-tfoot"></tfoot>
+          </table>
+        </div>
+        <div class="text-muted" style="font-size:11px;margin-top:8px;">
+          ※投資額・回収額を入力すると自動で「確定」になり、Enterキーで次の行へ移動します。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 推移グラフ＆自動分析 ==================== -->
+    <section id="tab2" class="tab-panel">
+      <!-- Scope & SVG Line Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar emerald"></span>バンクロール残高＆累計投資・回収推移（インラインSVG）</div>
+          <div class="seg-group">
+            <button type="button" id="sc-all" class="seg-btn active" onclick="setScope('all')">全体</button>
+            <button type="button" id="sc-flat" class="seg-btn" onclick="setScope('flat')">平地G1のみ</button>
+            <button type="button" id="sc-jump" class="seg-btn" onclick="setScope('jump')">障害のみ</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;font-weight:700;margin-bottom:8px;">
+          <span style="color:#14284b;">━ バンクロール残高</span>
+          <span style="color:#64748b;">┅ 累計投資額</span>
+          <span style="color:#059669;">━ 累計回収額</span>
+          <span style="color:#d97706;">┅ 期首元本ライン</span>
+        </div>
+        <div id="t2-line-svg" class="svg-box"></div>
+      </div>
+
+      <!-- Per-race Net Profit Bar Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar"></span>レース別 純損益バーグラフ（SVG）</div>
+        </div>
+        <div id="t2-bar-svg" class="svg-box"></div>
+      </div>
+
+      <!-- Advanced Analytics 1 & 2: Hit Dependency + Tilt Detection -->
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div class="card-title"><span class="title-bar gold"></span>1. 一撃依存度＆再現性チェック</div>
+          </div>
+          <div id="an-repro-grid" class="grid-2" style="gap:8px;"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div class="card-title"><span class="title-bar"></span>2. ティルト検知＆連敗耐性分析</div>
+            <span id="an-tilt-badge" class="badge badge-ok">規律安定</span>
+          </div>
+          <div id="an-tilt-grid" class="grid-2" style="gap:8px;"></div>
+        </div>
+      </div>
+
+      <div style="height:16px;"></div>
+
+      <!-- Advanced Analytics 3: Bet Size ROI -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar emerald"></span>3. ベットサイズ別 ROI（資金配分の強弱精度）</div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:680px;">
+            <thead>
+              <tr>
+                <th>1戦あたり投資額レンジ</th>
+                <th class="text-right">戦数</th>
+                <th class="text-right">総投資額</th>
+                <th class="text-right">総回収額</th>
+                <th class="text-right">純損益</th>
+                <th class="text-right">ROI</th>
+                <th style="width:200px;">ROIバー（100%基準）</th>
+              </tr>
+            </thead>
+            <tbody id="an-size-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Advanced Analytics 4: Course Attribute Performance -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar jump"></span>4. コース属性別パフォーマンス（追加入力ゼロ自動集計）</div>
+          <div id="an-attr-tabs" class="seg-group"></div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:640px;">
+            <thead>
+              <tr>
+                <th>属性区分</th>
+                <th class="text-right">戦数</th>
+                <th class="text-right">総投資額</th>
+                <th class="text-right">総回収額</th>
+                <th class="text-right">純損益</th>
+                <th class="text-right">ROI</th>
+                <th style="width:200px;">ROIバー</th>
+              </tr>
+            </thead>
+            <tbody id="an-attr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Advanced Analytics 5: Remaining Races Target Reverse Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar gold"></span>5. 残りレース着地逆算パネル（年間目標ROI達成ライン）</div>
+        </div>
+        <div id="an-remain-summary" style="font-size:12.5px;margin-bottom:10px;color:#334155;"></div>
+        <div id="an-remain-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: バンクロール＆リスク試算 ==================== -->
+    <section id="tab3" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar"></span>期首バンクロール設定</div>
+        </div>
+        <div class="grid-12" style="align-items:end;">
+          <div class="col-4">
+            <label class="fl" for="t3-bankroll">2026年 期首バンクロール元本（円）</label>
+            <input type="number" id="t3-bankroll" step="10000" min="0" class="input-money" onchange="saveBankroll()" />
+          </div>
+          <div class="col-8 text-muted" style="font-size:12px;">
+            ※生活資金・NISA積立とは完全に分離した年間専用バンクロールを設定してください。
+          </div>
+        </div>
+      </div>
+
+      <!-- Cashflows -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar emerald"></span>追加入金・利益出金ログ</div>
+          <span id="t3-cf-badge" class="badge badge-flat tabular-nums">入出金差引 ¥0</span>
+        </div>
+        <form onsubmit="addCashflow(event)" style="margin-bottom:12px;">
+          <div class="grid-12" style="align-items:end;">
+            <div class="col-2">
+              <label class="fl" for="cf-date">日付</label>
+              <input type="date" id="cf-date" required />
+            </div>
+            <div class="col-2">
+              <label class="fl" for="cf-type">種別</label>
+              <select id="cf-type">
+                <option value="deposit">追加入金（＋）</option>
+                <option value="withdraw">利益出金（−）</option>
+              </select>
+            </div>
+            <div class="col-3">
+              <label class="fl" for="cf-amt">金額（円）</label>
+              <input type="number" id="cf-amt" min="1" step="1000" placeholder="50000" class="input-money" required />
+            </div>
+            <div class="col-3">
+              <label class="fl" for="cf-memo">メモ</label>
+              <input type="text" id="cf-memo" placeholder="例: 利益一部出金" />
+            </div>
+            <div class="col-2">
+              <button type="submit" class="btn btn-primary" style="width:100%;">追加</button>
+            </div>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table style="min-width:520px;">
+            <thead>
+              <tr>
+                <th>日付</th>
+                <th>種別</th>
+                <th class="text-right">金額</th>
+                <th>メモ</th>
+                <th class="text-center">削除</th>
+              </tr>
+            </thead>
+            <tbody id="t3-cf-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Risk & ROI Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar gold"></span>年間リスク＆ROI着地シミュレーター</div>
+        </div>
+        <div class="grid-2">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>現地参戦回数（有馬除く）</span><span id="sim-onsite-v" class="tabular-nums text-navy">4 回</span>
+              </div>
+              <input type="range" id="sim-onsite" min="0" max="10" step="1" value="4" oninput="renderSimulator()" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>非現地1戦平均投資額</span><span id="sim-remote-v" class="tabular-nums text-navy">¥15,000</span>
+              </div>
+              <input type="range" id="sim-remote" min="0" max="20000" step="1000" value="15000" oninput="renderSimulator()" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>現地1戦平均投資額</span><span id="sim-onsite-a-v" class="tabular-nums text-navy">¥40,000</span>
+              </div>
+              <input type="range" id="sim-onsite-a" min="0" max="50000" step="2500" value="40000" oninput="renderSimulator()" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>有馬記念 予定投資額</span><span id="sim-arima-v" class="tabular-nums text-navy">¥150,000</span>
+              </div>
+              <input type="range" id="sim-arima" min="0" max="200000" step="10000" value="150000" oninput="renderSimulator()" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                <span>目標年間回収率（ROI）</span><span id="sim-roi-v" class="tabular-nums text-navy">110%</span>
+              </div>
+              <input type="range" id="sim-roi" min="70" max="150" step="5" value="110" oninput="renderSimulator()" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="grid-2" style="gap:10px;">
+              <div class="stat-box">
+                <div class="sl">年間想定 総投資額</div>
+                <div id="sim-total" class="sv tabular-nums">¥0</div>
+                <div id="sim-detail" class="ss tabular-nums"></div>
+              </div>
+              <div class="stat-box">
+                <div class="sl">目標ROI達成時 年間純損益</div>
+                <div id="sim-profit" class="sv tabular-nums">¥0</div>
+                <div id="sim-pay" class="ss tabular-nums"></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table style="min-width:340px;">
+                <thead>
+                  <tr><th>想定ROI</th><th class="text-right">年間回収額</th><th class="text-right">年間純損益</th></tr>
+                </thead>
+                <tbody id="sim-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 資金規律・ルール設定 ==================== -->
+    <section id="tab4" class="tab-panel">
+      <!-- Stop-Loss Meter -->
+      <div id="t4-stoploss-panel" class="card"></div>
+
+      <!-- 5 Articles -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar"></span>運用憲法 5カ条</div>
+        </div>
+        <div class="grid-3">
+          <div class="rule-card"><span class="badge badge-flat">第1条</span><h4>国内G1限定原則</h4><p>平地G1（24戦）を標準対象とし、障害J・G1や重賞・カスタムレースは下部の許容設定に従って管理する。</p></div>
+          <div class="rule-card"><span class="badge badge-ok">第2条</span><h4>非現地・現地上限</h4><p>非現地G1は1戦 <strong>20,000円以下</strong>、現地G1は1戦 <strong>50,000円以下</strong>を厳守する。</p></div>
+          <div class="rule-card"><span class="badge badge-warn">第3条</span><h4>有馬記念 20万円特例枠</h4><p>年末グランプリの有馬記念のみ、最大 <strong>200,000円以下</strong>の特例枠を許可する。</p></div>
+          <div class="rule-card" style="background:var(--gold-bg);border-color:var(--gold-border);"><span class="badge badge-danger">第4条</span><h4>ストップロス条項</h4><p>有馬記念以外の累計純損益が <strong>-300,000円</strong> を下回った場合、有馬上限を自動的に <strong>100,000円</strong> へ引き下げる。</p></div>
+          <div class="rule-card"><span class="badge badge-jump">第5条</span><h4>ティルト・追い上げ厳禁</h4><p>不的中直後の感情的な増額を禁止し、分析タブの「ティルト検知」で規律のブレを定期点検する。</p></div>
+        </div>
+      </div>
+
+      <!-- Editable Rule Toggles & Caps -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="title-bar jump"></span>対象レース許容＆上限設定</div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetRules()">初期ルールに戻す</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <label class="toggle-row">
+            <div><div class="font-bold text-jump" style="font-size:12.5px;">障害J・G1をG1同枠で許容</div><div class="text-muted" style="font-size:11px;">中山GJ・中山大障害（初期ON）</div></div>
+            <input type="checkbox" id="rl-jg1" onchange="saveRules()" />
+          </label>
+          <label class="toggle-row">
+            <div><div class="font-bold text-navy" style="font-size:12.5px;">障害J・G2/G3を許容</div><div class="text-muted" style="font-size:11px;">OFF時は投資で警告（初期OFF）</div></div>
+            <input type="checkbox" id="rl-jg23" onchange="saveRules()" />
+          </label>
+          <label class="toggle-row">
+            <div><div class="font-bold text-navy" style="font-size:12.5px;">カスタムレースを許容</div><div class="text-muted" style="font-size:11px;">OFF時は投資で警告（初期OFF）</div></div>
+            <input type="checkbox" id="rl-custom" onchange="saveRules()" />
+          </label>
+        </div>
+
+        <div class="grid-12">
+          <div class="col-4">
+            <label class="fl" for="rl-jg23-cap">障害J・G2/G3 上限額（円）</label>
+            <input type="number" id="rl-jg23-cap" step="1000" min="0" class="input-money" onchange="saveRules()" />
+          </div>
+          <div class="col-4">
+            <label class="fl" for="rl-custom-cap">カスタムレース 上限額（円）</label>
+            <input type="number" id="rl-custom-cap" step="1000" min="0" class="input-money" onchange="saveRules()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    2026 JRA国内G1・障害 資産＆収支管理（シンプル版・圧縮コード＆URL同期対応） ／ 単一HTML・ゼロ依存・localStorage自動保存
+  </footer>
+
+  <!-- Modal: Save / Sync / Restore -->
+  <div id="sync-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="font-bold text-navy" style="font-size:16px;">データ保存・同期 / 復元センター</h3>
+        <button type="button" class="btn btn-outline btn-xs" onclick="closeModal('sync-modal')">閉じる</button>
+      </div>
+
+      <!-- (A) Compressed Text Recovery Code -->
+      <div class="sync-section">
+        <h4>
+          <span>(A) 圧縮テキスト（復元コード）で保存・同期</span>
+          <span id="sync-code-len" class="badge badge-flat tabular-nums">0文字</span>
+        </h4>
+        <p class="text-muted" style="font-size:11.5px;margin-bottom:8px;">
+          変更されたレース・入出金・設定だけをLZ圧縮した短いコードです。iPhoneのメモ帳やLINE Keepに貼るだけで端末間同期・永久バックアップできます。
+        </p>
+        <div id="sync-code-display" class="code-box"></div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="copyRecoveryCodeQuick()">復元コードをワンクリックコピー</button>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border-strong);">
+          <label class="fl" for="restore-code-input">復元コードを貼り付けて復元（リアルタイム検証）</label>
+          <textarea id="restore-code-input" rows="3" placeholder="K26:... の復元コードを貼り付けてください" oninput="previewRestoreCode()"></textarea>
+          <div id="restore-preview-box" class="hidden" style="margin-top:8px;"></div>
+          <div style="margin-top:8px;">
+            <button type="button" id="restore-exec-btn" class="btn btn-primary btn-sm" disabled onclick="executeRestoreCode()">このコードでデータを復元</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- (B) URL Hash Bookmark Sync -->
+      <div class="sync-section">
+        <h4>
+          <span>(B) URL保存（ブックマーク同期）</span>
+          <span class="badge badge-ok">起動時自動復元</span>
+        </h4>
+        <p class="text-muted" style="font-size:11.5px;margin-bottom:8px;">
+          現在の全データをハッシュ（<code>#d=K26:...</code>）に含んだURLです。ブックマーク登録やスマホへのURL送信でそのまま復元できます。
+        </p>
+        <div id="sync-url-display" class="code-box" style="max-height:70px;"></div>
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyShareUrlQuick()">同期URLをコピー</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="auto-hash-toggle" onchange="toggleAutoHashSync(this.checked)" style="width:16px;height:16px;accent-color:var(--navy);" />
+            編集内容をURLハッシュへ自動同期（ブックマーク更新）
+          </label>
+        </div>
+      </div>
+
+      <!-- (C) File Backup & Reset -->
+      <div class="sync-section" style="margin-bottom:0;">
+        <h4><span>(C) ファイルバックアップ＆初期化</span></h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportJSON()">JSON書出</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            JSON読込（旧買い目版も自動合算対応）
+            <input type="file" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+          </label>
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">CSV書出（UTF-8 BOM付）</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="openConfirmModal('resetProd')">全記録をクリアして本番開始</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openConfirmModal('loadSample')">サンプルデータ再読込</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Race -->
+  <div id="add-race-modal" class="modal-backdrop">
+    <div class="modal-panel sm">
+      <div class="modal-header">
+        <h3 class="font-bold text-navy" style="font-size:15px;">＋ カスタムレース追加</h3>
+        <button type="button" class="btn btn-outline btn-xs" onclick="closeModal('add-race-modal')">✕</button>
+      </div>
+      <div class="grid-12">
+        <div class="col-6"><label class="fl" for="cr-date">開催日</label><input type="text" id="cr-date" value="10/4" /></div>
+        <div class="col-6"><label class="fl" for="cr-venue">競馬場</label><input type="text" id="cr-venue" placeholder="例: 阪神 / ロンシャン" /></div>
+        <div class="col-12"><label class="fl" for="cr-name">レース名</label><input type="text" id="cr-name" placeholder="例: 凱旋門賞 / 障害OP特別" /></div>
+        <div class="col-4">
+          <label class="fl" for="cr-surface">馬場</label>
+          <select id="cr-surface"><option value="芝">芝</option><option value="ダ">ダート</option><option value="障">障害</option></select>
+        </div>
+        <div class="col-4"><label class="fl" for="cr-dist">距離(m)</label><input type="number" id="cr-dist" value="2000" step="100" /></div>
+        <div class="col-4">
+          <label class="fl" for="cr-turn">回り</label>
+          <select id="cr-turn"><option value="右">右</option><option value="左">左</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('add-race-modal')">キャンセル</button>
+        <button type="button" class="btn btn-primary" onclick="commitAddCustomRace()">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-panel sm">
+      <div class="modal-header">
+        <h3 id="cm-title" class="font-bold text-navy" style="font-size:15px;">確認</h3>
+        <button type="button" class="btn btn-outline btn-xs" onclick="closeModal('confirm-modal')">✕</button>
+      </div>
+      <p id="cm-desc" style="font-size:13px;color:#475569;line-height:1.6;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('confirm-modal')">キャンセル</button>
+        <button type="button" id="cm-btn" class="btn btn-danger" onclick="executeConfirm()">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ZERO-DEPENDENCY LZ-BASED URL-SAFE COMPRESSOR (UTF-8 SAFE)
+    // =========================================================================
+    const LZCodec = (() => {
+      const KEY = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+      const REV = {};
+      for (let i = 0; i < KEY.length; i++) REV[KEY.charAt(i)] = i;
+
+      function _compress(uncompressed, bitsPerChar, getCharFromInt) {
+        if (uncompressed == null) return "";
+        let i, value, context_dictionary = Object.create(null),
+            context_dictionaryToCreate = Object.create(null),
+            context_c = "", context_wc = "", context_w = "",
+            context_enlargeIn = 2, context_dictSize = 3, context_numBits = 2,
+            context_data = [], context_data_val = 0, context_data_position = 0, ii;
+
+        for (ii = 0; ii < uncompressed.length; ii += 1) {
+          context_c = uncompressed.charAt(ii);
+          if (!Object.prototype.hasOwnProperty.call(context_dictionary, context_c)) {
+            context_dictionary[context_c] = context_dictSize++;
+            context_dictionaryToCreate[context_c] = true;
+          }
+          context_wc = context_w + context_c;
+          if (Object.prototype.hasOwnProperty.call(context_dictionary, context_wc)) {
+            context_w = context_wc;
+          } else {
+            if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+              if (context_w.charCodeAt(0) < 256) {
+                for (i = 0; i < context_numBits; i++) {
+                  context_data_val = (context_data_val << 1);
+                  if (context_data_position === bitsPerChar - 1) {
+                    context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                  } else context_data_position++;
+                }
+                value = context_w.charCodeAt(0);
+                for (i = 0; i < 8; i++) {
+                  context_data_val = (context_data_val << 1) | (value & 1);
+                  if (context_data_position === bitsPerChar - 1) {
+                    context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                  } else context_data_position++;
+                  value = value >> 1;
+                }
+              } else {
+                value = 1;
+                for (i = 0; i < context_numBits; i++) {
+                  context_data_val = (context_data_val << 1) | value;
+                  if (context_data_position === bitsPerChar - 1) {
+                    context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                  } else context_data_position++;
+                  value = 0;
+                }
+                value = context_w.charCodeAt(0);
+                for (i = 0; i < 16; i++) {
+                  context_data_val = (context_data_val << 1) | (value & 1);
+                  if (context_data_position === bitsPerChar - 1) {
+                    context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                  } else context_data_position++;
+                  value = value >> 1;
+                }
+              }
+              context_enlargeIn--;
+              if (context_enlargeIn === 0) { context_enlargeIn = Math.pow(2, context_numBits); context_numBits++; }
+              delete context_dictionaryToCreate[context_w];
+            } else {
+              value = context_dictionary[context_w];
+              for (i = 0; i < context_numBits; i++) {
+                context_data_val = (context_data_val << 1) | (value & 1);
+                if (context_data_position === bitsPerChar - 1) {
+                  context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                } else context_data_position++;
+                value = value >> 1;
+              }
+            }
+            context_enlargeIn--;
+            if (context_enlargeIn === 0) { context_enlargeIn = Math.pow(2, context_numBits); context_numBits++; }
+            context_dictionary[context_wc] = context_dictSize++;
+            context_w = String(context_c);
+          }
+        }
+        if (context_w !== "") {
+          if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+            if (context_w.charCodeAt(0) < 256) {
+              for (i = 0; i < context_numBits; i++) {
+                context_data_val = (context_data_val << 1);
+                if (context_data_position === bitsPerChar - 1) {
+                  context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                } else context_data_position++;
+              }
+              value = context_w.charCodeAt(0);
+              for (i = 0; i < 8; i++) {
+                context_data_val = (context_data_val << 1) | (value & 1);
+                if (context_data_position === bitsPerChar - 1) {
+                  context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                } else context_data_position++;
+                value = value >> 1;
+              }
+            } else {
+              value = 1;
+              for (i = 0; i < context_numBits; i++) {
+                context_data_val = (context_data_val << 1) | value;
+                if (context_data_position === bitsPerChar - 1) {
+                  context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                } else context_data_position++;
+                value = 0;
+              }
+              value = context_w.charCodeAt(0);
+              for (i = 0; i < 16; i++) {
+                context_data_val = (context_data_val << 1) | (value & 1);
+                if (context_data_position === bitsPerChar - 1) {
+                  context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+                } else context_data_position++;
+                value = value >> 1;
+              }
+            }
+            context_enlargeIn--;
+            if (context_enlargeIn === 0) { context_enlargeIn = Math.pow(2, context_numBits); context_numBits++; }
+            delete context_dictionaryToCreate[context_w];
+          } else {
+            value = context_dictionary[context_w];
+            for (i = 0; i < context_numBits; i++) {
+              context_data_val = (context_data_val << 1) | (value & 1);
+              if (context_data_position === bitsPerChar - 1) {
+                context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+              } else context_data_position++;
+              value = value >> 1;
+            }
+          }
+          context_enlargeIn--;
+          if (context_enlargeIn === 0) { context_enlargeIn = Math.pow(2, context_numBits); context_numBits++; }
+        }
+        value = 2;
+        for (i = 0; i < context_numBits; i++) {
+          context_data_val = (context_data_val << 1) | (value & 1);
+          if (context_data_position === bitsPerChar - 1) {
+            context_data_position = 0; context_data.push(getCharFromInt(context_data_val)); context_data_val = 0;
+          } else context_data_position++;
+          value = value >> 1;
+        }
+        while (true) {
+          context_data_val = (context_data_val << 1);
+          if (context_data_position === bitsPerChar - 1) {
+            context_data.push(getCharFromInt(context_data_val)); break;
+          } else context_data_position++;
+        }
+        return context_data.join('');
+      }
+
+      function _decompress(length, resetValue, getNextValue) {
+        let dictionary = [], next, enlargeIn = 4, dictSize = 4, numBits = 3,
+            entry = "", result = [], i, w, bits, resb, maxpower, power, c,
+            data = { val: getNextValue(0), position: resetValue, index: 1 };
+
+        for (i = 0; i < 3; i += 1) dictionary[i] = i;
+        bits = 0; maxpower = Math.pow(2, 2); power = 1;
+        while (power !== maxpower) {
+          resb = data.val & data.position;
+          data.position >>= 1;
+          if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+          bits |= (resb > 0 ? 1 : 0) * power;
+          power <<= 1;
+        }
+        switch (next = bits) {
+          case 0:
+            bits = 0; maxpower = Math.pow(2, 8); power = 1;
+            while (power !== maxpower) {
+              resb = data.val & data.position; data.position >>= 1;
+              if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+              bits |= (resb > 0 ? 1 : 0) * power; power <<= 1;
+            }
+            c = String.fromCharCode(bits); break;
+          case 1:
+            bits = 0; maxpower = Math.pow(2, 16); power = 1;
+            while (power !== maxpower) {
+              resb = data.val & data.position; data.position >>= 1;
+              if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+              bits |= (resb > 0 ? 1 : 0) * power; power <<= 1;
+            }
+            c = String.fromCharCode(bits); break;
+          case 2: return "";
+        }
+        dictionary[3] = c; w = c; result.push(c);
+        while (true) {
+          if (data.index > length) return null;
+          bits = 0; maxpower = Math.pow(2, numBits); power = 1;
+          while (power !== maxpower) {
+            resb = data.val & data.position; data.position >>= 1;
+            if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+            bits |= (resb > 0 ? 1 : 0) * power; power <<= 1;
+          }
+          switch (c = bits) {
+            case 0:
+              bits = 0; maxpower = Math.pow(2, 8); power = 1;
+              while (power !== maxpower) {
+                resb = data.val & data.position; data.position >>= 1;
+                if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+                bits |= (resb > 0 ? 1 : 0) * power; power <<= 1;
+              }
+              dictionary[dictSize++] = String.fromCharCode(bits); c = dictSize - 1; enlargeIn--; break;
+            case 1:
+              bits = 0; maxpower = Math.pow(2, 16); power = 1;
+              while (power !== maxpower) {
+                resb = data.val & data.position; data.position >>= 1;
+                if (data.position === 0) { data.position = resetValue; data.val = getNextValue(data.index++); }
+                bits |= (resb > 0 ? 1 : 0) * power; power <<= 1;
+              }
+              dictionary[dictSize++] = String.fromCharCode(bits); c = dictSize - 1; enlargeIn--; break;
+            case 2: return result.join('');
+          }
+          if (enlargeIn === 0) { enlargeIn = Math.pow(2, numBits); numBits++; }
+          if (dictionary[c]) entry = dictionary[c];
+          else if (c === dictSize) entry = w + w.charAt(0);
+          else return null;
+          result.push(entry);
+          dictionary[dictSize++] = w + entry.charAt(0);
+          enlargeIn--; w = entry;
+          if (enlargeIn === 0) { enlargeIn = Math.pow(2, numBits); numBits++; }
+        }
+      }
+
+      return {
+        compress(str) {
+          if (!str) return "";
+          return _compress(str, 6, a => KEY.charAt(a));
+        },
+        decompress(input) {
+          if (!input) return null;
+          return _decompress(input.length, 32, idx => REV[input.charAt(idx)]);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. PRESET 34 RACES & DEFAULTS
+    // =========================================================================
+    const STORAGE_KEY = 'keiba_2026_asset_sync_v1';
+
+    const DEFAULT_RULES = {
+      remoteCap: 20000,
+      onsiteCap: 50000,
+      arimaCap: 200000,
+      stopLossThreshold: -300000,
+      arimaStopLossCap: 100000,
+      allowJumpJG1: true,
+      allowJumpJG23: false,
+      jumpJG23Cap: 10000,
+      allowCustom: false,
+      customCap: 10000
+    };
+
+    const PRESET_RACES = [
+      // Flat G1 (24)
+      { id: 'feb', date: '2/22', name: 'フェブラリーS', category: 'flat_g1', venue: '東京', surface: 'ダ', dist: 1600, distCat: 'マイル', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'takamatsu', date: '3/29', name: '高松宮記念', category: 'flat_g1', venue: '中京', surface: '芝', dist: 1200, distCat: '短距離', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'osaka', date: '4/5', name: '大阪杯', category: 'flat_g1', venue: '阪神', surface: '芝', dist: 2000, distCat: '中距離', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'oka', date: '4/12', name: '桜花賞', category: 'flat_g1', venue: '阪神', surface: '芝', dist: 1600, distCat: 'マイル', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'satsuki', date: '4/19', name: '皐月賞', category: 'flat_g1', venue: '中山', surface: '芝', dist: 2000, distCat: '中距離', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'tenno_s', date: '5/3', name: '天皇賞(春)', category: 'flat_g1', venue: '京都', surface: '芝', dist: 3200, distCat: '長距離', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'nhk', date: '5/10', name: 'NHKマイルC', category: 'flat_g1', venue: '東京', surface: '芝', dist: 1600, distCat: 'マイル', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'victoria', date: '5/17', name: 'ヴィクトリアマイル', category: 'flat_g1', venue: '東京', surface: '芝', dist: 1600, distCat: 'マイル', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'oaks', date: '5/24', name: 'オークス', category: 'flat_g1', venue: '東京', surface: '芝', dist: 2400, distCat: '長距離', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'derby', date: '5/31', name: '日本ダービー', category: 'flat_g1', venue: '東京', surface: '芝', dist: 2400, distCat: '長距離', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'yasuda', date: '6/7', name: '安田記念', category: 'flat_g1', venue: '東京', surface: '芝', dist: 1600, distCat: 'マイル', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'takarazuka', date: '6/14', name: '宝塚記念', category: 'flat_g1', venue: '阪神', surface: '芝', dist: 2200, distCat: '中距離', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'sprinters', date: '9/27', name: 'スプリンターズS', category: 'flat_g1', venue: '中山', surface: '芝', dist: 1200, distCat: '短距離', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'shuka', date: '10/18', name: '秋華賞', category: 'flat_g1', venue: '京都', surface: '芝', dist: 2000, distCat: '中距離', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'kikka', date: '10/25', name: '菊花賞', category: 'flat_g1', venue: '京都', surface: '芝', dist: 3000, distCat: '長距離', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'tenno_a', date: '11/1', name: '天皇賞(秋)', category: 'flat_g1', venue: '東京', surface: '芝', dist: 2000, distCat: '中距離', turn: '左', season: '秋', attendance: 'remote' },
+      { id: 'elizabeth', date: '11/15', name: 'エリザベス女王杯', category: 'flat_g1', venue: '京都', surface: '芝', dist: 2200, distCat: '中距離', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'mile_cs', date: '11/22', name: 'マイルCS', category: 'flat_g1', venue: '京都', surface: '芝', dist: 1600, distCat: 'マイル', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'jc', date: '11/29', name: 'ジャパンC', category: 'flat_g1', venue: '東京', surface: '芝', dist: 2400, distCat: '長距離', turn: '左', season: '秋', attendance: 'remote' },
+      { id: 'champions', date: '12/6', name: 'チャンピオンズC', category: 'flat_g1', venue: '中京', surface: 'ダ', dist: 1800, distCat: '中距離', turn: '左', season: '秋', attendance: 'remote' },
+      { id: 'hanshin_jf', date: '12/13', name: '阪神JF', category: 'flat_g1', venue: '阪神', surface: '芝', dist: 1600, distCat: 'マイル', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'asahi_fs', date: '12/20', name: '朝日杯FS', category: 'flat_g1', venue: '阪神', surface: '芝', dist: 1600, distCat: 'マイル', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'hopeful', date: '12/27', name: 'ホープフルS', category: 'flat_g1', venue: '中山', surface: '芝', dist: 2000, distCat: '中距離', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'arima', date: '12/27', name: '有馬記念', category: 'flat_g1', venue: '中山', surface: '芝', dist: 2500, distCat: '長距離', turn: '右', season: '秋', attendance: 'arima' },
+      // Jump J-G1 (2)
+      { id: 'nakayama_gj', date: '4/18', name: '中山グランドジャンプ', category: 'jump_jg1', venue: '中山', surface: '障', dist: 4250, distCat: '障害', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'nakayama_ds', date: '12/26', name: '中山大障害', category: 'jump_jg1', venue: '中山', surface: '障', dist: 4100, distCat: '障害', turn: '右', season: '秋', attendance: 'remote' },
+      // Jump J-G2/G3 (8)
+      { id: 'hanshin_sj', date: '3/14', name: '阪神スプリングジャンプ', category: 'jump_jg23', venue: '阪神', surface: '障', dist: 3900, distCat: '障害', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'kyoto_hj', date: '5/16', name: '京都ハイジャンプ', category: 'jump_jg23', venue: '京都', surface: '障', dist: 3930, distCat: '障害', turn: '右', season: '春', attendance: 'remote' },
+      { id: 'tokyo_js', date: '6/27', name: '東京ジャンプS', category: 'jump_jg23', venue: '東京', surface: '障', dist: 3110, distCat: '障害', turn: '左', season: '春', attendance: 'remote' },
+      { id: 'kokura_sj', date: '8/15', name: '小倉サマージャンプ', category: 'jump_jg23', venue: '小倉', surface: '障', dist: 3390, distCat: '障害', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'niigata_js', date: '8/29', name: '新潟ジャンプS', category: 'jump_jg23', venue: '新潟', surface: '障', dist: 3250, distCat: '障害', turn: '左', season: '秋', attendance: 'remote' },
+      { id: 'hanshin_js', date: '9/19', name: '阪神ジャンプS', category: 'jump_jg23', venue: '阪神', surface: '障', dist: 3140, distCat: '障害', turn: '右', season: '秋', attendance: 'remote' },
+      { id: 'tokyo_hj', date: '10/17', name: '東京ハイジャンプ', category: 'jump_jg23', venue: '東京', surface: '障', dist: 3110, distCat: '障害', turn: '左', season: '秋', attendance: 'remote' },
+      { id: 'kyoto_js', date: '11/14', name: '京都ジャンプS', category: 'jump_jg23', venue: '京都', surface: '障', dist: 3170, distCat: '障害', turn: '右', season: '秋', attendance: 'remote' }
+    ];
+
+    function makeCleanState(isSample = false) {
+      return {
+        isSample,
+        bankroll: 700000,
+        autoHashSync: false,
+        rules: { ...DEFAULT_RULES },
+        cashflows: [],
+        races: PRESET_RACES.map(r => ({
+          ...r,
+          status: '未参加',
+          invest: 0,
+          payout: 0,
+          memo: '',
+          isCustom: false
+        }))
+      };
+    }
+
+    function makeSampleState() {
+      const s = makeCleanState(true);
+      const samples = {
+        feb:         { attendance: 'remote', status: '確定', invest: 15000, payout: 0,      memo: '先行想定も差し決着' },
+        hanshin_sj:  { attendance: 'remote', status: '確定', invest: 8000,  payout: 0,      memo: '障害J・G2（警告テスト例）' },
+        takamatsu:   { attendance: 'remote', status: '確定', invest: 15000, payout: 34500,  memo: '内枠好位押し切り' },
+        osaka:       { attendance: 'remote', status: '確定', invest: 18000, payout: 0,      memo: 'スロー瞬発力戦で惜敗' },
+        nakayama_gj: { attendance: 'remote', status: '確定', invest: 15000, payout: 28500,  memo: '中山GJ 飛越安定◎' },
+        satsuki:     { attendance: 'remote', status: '確定', invest: 20000, payout: 44000,  memo: '高速中山適性重視' },
+        tenno_s:     { attendance: 'remote', status: '確定', invest: 15000, payout: 0,      memo: '長距離スタミナ読み違え' },
+        derby:       { attendance: 'onsite', status: '確定', invest: 50000, payout: 138000, memo: '東京現地参戦◎' },
+        yasuda:      { attendance: 'remote', status: '確定', invest: 15000, payout: 0,      memo: '枠順バイアス逆行' },
+        takarazuka:  { attendance: 'remote', status: '確定', invest: 20000, payout: 29000,  memo: 'タフ馬場巧者◎' }
+      };
+      s.races.forEach(r => {
+        if (samples[r.id]) Object.assign(r, samples[r.id]);
+      });
+      return s;
+    }
+
+    // =========================================================================
+    // 3. COMPACT DIFF SERIALIZATION (K26:...)
+    // =========================================================================
+    function encodeStateToCode(st) {
+      const presetMap = new Map(PRESET_RACES.map((r, i) => [r.id, i]));
+      const diffs = [];
+      const customs = [];
+
+      st.races.forEach(r => {
+        if (r.isCustom) {
+          customs.push([r.id, r.date, r.name, r.venue, r.surface, r.dist, r.turn, r.season, r.attendance, r.status, r.invest, r.payout, r.memo || '']);
+        } else {
+          const idx = presetMap.get(r.id);
+          const def = PRESET_RACES[idx];
+          const changed = r.attendance !== def.attendance || r.status !== '未参加' || r.invest > 0 || r.payout > 0 || (r.memo && r.memo.length > 0);
+          if (changed) {
+            const stCode = r.status === '確定' ? 1 : r.status === '見送り' ? 2 : 0;
+            const attCode = r.attendance === 'onsite' ? 1 : r.attendance === 'arima' ? 2 : 0;
+            const row = [idx, attCode, stCode, r.invest, r.payout];
+            if (r.memo) row.push(r.memo);
+            diffs.push(row);
+          }
+        }
+      });
+
+      const ruleDiff = {};
+      Object.keys(DEFAULT_RULES).forEach(k => {
+        if (st.rules[k] !== DEFAULT_RULES[k]) ruleDiff[k] = st.rules[k];
+      });
+
+      const payload = { v: 1, b: st.bankroll, d: diffs };
+      if (customs.length) payload.c = customs;
+      if (st.cashflows && st.cashflows.length) payload.f = st.cashflows.map(cf => [cf.date, cf.type === 'deposit' ? 1 : 0, cf.amount, cf.memo || '']);
+      if (Object.keys(ruleDiff).length) payload.r = ruleDiff;
+
+      return 'K26:' + LZCodec.compress(JSON.stringify(payload));
+    }
+
+    function decodeCodeToState(code) {
+      if (!code || typeof code !== 'string') return null;
+      const trimmed = code.trim();
+      if (!trimmed.startsWith('K26:')) return null;
+      const body = trimmed.slice(4);
+      const jsonStr = LZCodec.decompress(body);
+      if (!jsonStr) return null;
+      const p = JSON.parse(jsonStr);
+      if (!p || p.v !== 1 || !Array.isArray(p.d)) return null;
+
+      const st = makeCleanState(false);
+      st.bankroll = toSafeInt(p.b ?? 700000);
+      if (p.r) st.rules = { ...DEFAULT_RULES, ...p.r };
+      if (Array.isArray(p.f)) {
+        st.cashflows = p.f.map(cf => ({
+          date: String(cf[0] || '2026-01-01'),
+          type: cf[1] === 1 ? 'deposit' : 'withdraw',
+          amount: toSafeInt(cf[2]),
+          memo: String(cf[3] || '')
+        }));
+      }
+      p.d.forEach(row => {
+        const idx = row[0];
+        if (idx >= 0 && idx < st.races.length) {
+          const r = st.races[idx];
+          r.attendance = row[1] === 1 ? 'onsite' : row[1] === 2 ? 'arima' : 'remote';
+          r.status = row[2] === 1 ? '確定' : row[2] === 2 ? '見送り' : '未参加';
+          r.invest = toSafeInt(row[3]);
+          r.payout = toSafeInt(row[4]);
+          r.memo = row[5] ? String(row[5]) : '';
+        }
+      });
+      if (Array.isArray(p.c)) {
+        p.c.forEach(cr => {
+          const dist = toSafeInt(cr[5] || 2000);
+          const surface = String(cr[4] || '芝');
+          st.races.push({
+            id: String(cr[0] || 'c_' + Date.now()),
+            date: String(cr[1] || '随時'),
+            name: String(cr[2] || 'カスタム'),
+            category: 'custom',
+            venue: String(cr[3] || 'その他'),
+            surface,
+            dist,
+            distCat: calcDistCat(surface, dist),
+            turn: String(cr[6] || '右'),
+            season: String(cr[7] || '秋'),
+            attendance: String(cr[8] || 'remote'),
+            status: String(cr[9] || '未参加'),
+            invest: toSafeInt(cr[10]),
+            payout: toSafeInt(cr[11]),
+            memo: String(cr[12] || ''),
+            isCustom: true
+          });
+        });
+      }
+      return st;
+    }
+
+    function calcDistCat(surface, dist) {
+      if (surface === '障') return '障害';
+      if (dist <= 1400) return '短距離';
+      if (dist <= 1800) return 'マイル';
+      if (dist <= 2200) return '中距離';
+      return '長距離';
+    }
+
+    // =========================================================================
+    // 4. APP STATE, STORAGE & URL HASH INIT
+    // =========================================================================
+    let state = null;
+    let previousLocalStateBeforeUrl = null;
+    let hasUnsavedBackup = false;
+    let t1Filter = 'all';
+    let anScope = 'all';
+    let anAttrTab = 'venue';
+    let decodedRestoreCandidate = null;
+    let pendingConfirm = null;
+
+    function toSafeInt(v) {
+      const n = Number(String(v ?? '').replace(/,/g, ''));
+      return (!Number.isFinite(n) || n < 0) ? 0 : Math.round(n);
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function fmtYen(n, sign = false) {
+      const v = Math.round(Number(n) || 0);
+      const abs = '¥' + Math.abs(v).toLocaleString('ja-JP');
+      if (v < 0) return '-' + abs;
+      if (sign && v > 0) return '+' + abs;
+      return abs;
+    }
+
+    function initAppState() {
+      let localSt = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localSt = JSON.parse(raw);
+      } catch {}
+
+      // Check URL hash #d=K26:...
+      let hashState = null;
+      try {
+        const h = window.location.hash || '';
+        const m = h.match(/#d=([^&]+)/);
+        if (m && m[1]) {
+          hashState = decodeCodeToState(decodeURIComponent(m[1]));
+        }
+      } catch {}
+
+      if (hashState) {
+        previousLocalStateBeforeUrl = localSt || makeSampleState();
+        state = hashState;
+        document.getElementById('url-restore-banner').classList.remove('hidden');
+        saveToLocalStorage(false);
+      } else if (localSt && Array.isArray(localSt.races)) {
+        state = {
+          ...makeCleanState(false),
+          ...localSt,
+          rules: { ...DEFAULT_RULES, ...(localSt.rules || {}) }
+        };
+      } else {
+        state = makeSampleState();
+        saveToLocalStorage(false);
+      }
+    }
+
+    function saveToLocalStorage(markDirty = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date();
+        const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        document.getElementById('ls-save-time').textContent = `自動保存: ${ts}`;
+      } catch {}
+
+      if (markDirty) hasUnsavedBackup = true;
+      updateSaveStatusUI();
+
+      if (state.autoHashSync) {
+        try {
+          const code = encodeStateToCode(state);
+          window.history.replaceState(null, '', '#d=' + encodeURIComponent(code));
+        } catch {}
+      }
+    }
+
+    function updateSaveStatusUI() {
+      const code = encodeStateToCode(state);
+      document.getElementById('code-len-pill').textContent = `復元コード: ${code.length}文字`;
+      const b = document.getElementById('backup-status-badge');
+      if (hasUnsavedBackup) {
+        b.className = 'badge badge-warn';
+        b.textContent = '未コピーの変更あり';
+      } else {
+        b.className = 'badge badge-ok';
+        b.textContent = 'バックアップ済';
+      }
+    }
+
+    function undoUrlRestore() {
+      if (!previousLocalStateBeforeUrl) return;
+      state = previousLocalStateBeforeUrl;
+      previousLocalStateBeforeUrl = null;
+      document.getElementById('url-restore-banner').classList.add('hidden');
+      try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
+      saveToLocalStorage(false);
+      refreshAll();
+      showToast('直前の端末データへ戻しました');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      return ok;
+    }
+
+    function copyRecoveryCodeQuick() {
+      const code = encodeStateToCode(state);
+      copyTextFallback(code);
+      hasUnsavedBackup = false;
+      updateSaveStatusUI();
+      showToast(`復元コードをコピーしました（${code.length}文字）`);
+    }
+
+    function getShareUrl() {
+      const code = encodeStateToCode(state);
+      const base = window.location.href.split('#')[0];
+      return `${base}#d=${encodeURIComponent(code)}`;
+    }
+
+    function copyShareUrlQuick() {
+      const url = getShareUrl();
+      copyTextFallback(url);
+      hasUnsavedBackup = false;
+      updateSaveStatusUI();
+      showToast(`同期URLをコピーしました（${url.length}文字）`);
+    }
+
+    function showToast(msg, type = 'ok') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast' + (type === 'warn' ? ' warn' : type === 'danger' ? ' danger' : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function showTip(e, text) {
+      const tip = document.getElementById('svg-tooltip');
+      tip.textContent = text;
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - 220, e.clientX + 12) + 'px';
+      tip.style.top = Math.min(window.innerHeight - 90, e.clientY + 12) + 'px';
+    }
+    function hideTip() { document.getElementById('svg-tooltip').style.display = 'none'; }
+
+    // =========================================================================
+    // 5. RULE ENGINE & ANALYTICS CORE
+    // =========================================================================
+    function judgeRace(r, stopLossActive) {
+      const rl = state.rules;
+      const inv = toSafeInt(r.invest);
+
+      let allowed = true;
+      if (r.category === 'jump_jg1' && !rl.allowJumpJG1) allowed = false;
+      if (r.category === 'jump_jg23' && !rl.allowJumpJG23) allowed = false;
+      if (r.category === 'custom' && !rl.allowCustom) allowed = false;
+
+      let cap = rl.remoteCap;
+      if (r.attendance === 'arima' || r.id === 'arima') cap = stopLossActive ? rl.arimaStopLossCap : rl.arimaCap;
+      else if (r.category === 'jump_jg23') cap = rl.jumpJG23Cap;
+      else if (r.category === 'custom') cap = rl.customCap;
+      else if (r.attendance === 'onsite') cap = rl.onsiteCap;
+
+      let code = 'none', label = '—';
+      if (inv > 0) {
+        if (!allowed) { code = 'disallowed'; label = '対象外警告'; }
+        else if (inv > cap) { code = 'over'; label = `超過 +${fmtYen(inv - cap)}`; }
+        else { code = 'ok'; label = 'OK'; }
+      }
+      return { allowed, cap, code, label, isWarning: code === 'disallowed' || code === 'over' };
+    }
+
+    function computeAll(st = state) {
+      const rl = st.rules;
+      let preArimaProfit = 0;
+      st.races.forEach(r => {
+        if (r.id !== 'arima' && r.attendance !== 'arima' && r.status === '確定') {
+          preArimaProfit += toSafeInt(r.payout) - toSafeInt(r.invest);
+        }
+      });
+      const stopLossActive = preArimaProfit < rl.stopLossThreshold;
+      const effectiveArimaCap = stopLossActive ? rl.arimaStopLossCap : rl.arimaCap;
+
+      const cfNet = (st.cashflows || []).reduce((s, c) => s + (c.type === 'deposit' ? toSafeInt(c.amount) : -toSafeInt(c.amount)), 0);
+
+      let totalInvest = 0, totalPayout = 0, settledCount = 0, winCount = 0, lossCount = 0, warnCount = 0;
+      const evaluated = st.races.map(r => {
+        const inv = toSafeInt(r.invest);
+        const pay = toSafeInt(r.payout);
+        const net = pay - inv;
+        const roi = inv > 0 ? (pay / inv) * 100 : null;
+        const judge = judgeRace(r, stopLossActive);
+
+        if (r.status === '確定' && (inv > 0 || pay > 0)) {
+          totalInvest += inv;
+          totalPayout += pay;
+          settledCount++;
+          if (net > 0) winCount++;
+          else if (net < 0) lossCount++;
+        }
+        if (judge.isWarning) warnCount++;
+        return { ...r, invest: inv, payout: pay, net, roi, judge };
+      });
+
+      const netProfit = totalPayout - totalInvest;
+      const totalRoi = totalInvest > 0 ? (totalPayout / totalInvest) * 100 : null;
+      const bankroll = toSafeInt(st.bankroll) + cfNet + netProfit;
+      const bankrollPct = toSafeInt(st.bankroll) > 0 ? ((bankroll - toSafeInt(st.bankroll)) / toSafeInt(st.bankroll)) * 100 : 0;
+
+      return {
+        evaluated, preArimaProfit, stopLossActive, effectiveArimaCap,
+        cfNet, totalInvest, totalPayout, netProfit, totalRoi,
+        bankroll, bankrollPct, settledCount, winCount, lossCount, warnCount
+      };
+    }
+
+    // =========================================================================
+    // 6. RENDER HEADER & TAB 1
+    // =========================================================================
+    function renderHeader(c) {
+      document.getElementById('sample-banner').classList.toggle('hidden', !state.isSample);
+
+      document.getElementById('kpi1-val').textContent = fmtYen(c.bankroll);
+      document.getElementById('kpi1-pct').textContent = `${c.bankrollPct >= 0 ? '+' : ''}${c.bankrollPct.toFixed(1)}%`;
+      document.getElementById('kpi1-sub').textContent = `期首元本 ${fmtYen(state.bankroll)}（入出金 ${fmtYen(c.cfNet, true)}）`;
+
+      const k2 = document.getElementById('kpi2-val');
+      k2.textContent = fmtYen(c.netProfit, true);
+      k2.style.color = c.netProfit > 0 ? '#6ee7b7' : c.netProfit < 0 ? '#fca5a5' : '#fff';
+      document.getElementById('kpi2-roi').textContent = `ROI ${c.totalRoi === null ? '—' : c.totalRoi.toFixed(1) + '%'}`;
+      document.getElementById('kpi2-sub').textContent = `累計回収 ${fmtYen(c.totalPayout)}（${c.winCount}勝 / ${c.lossCount}敗）`;
+
+      const k3c = document.getElementById('kpi3-card');
+      k3c.classList.toggle('kpi-danger', c.warnCount > 0);
+      document.getElementById('kpi3-val').textContent = fmtYen(c.totalInvest);
+      const k3v = document.getElementById('kpi3-viol');
+      k3v.className = c.warnCount > 0 ? 'badge badge-danger tabular-nums' : 'badge badge-ok tabular-nums';
+      k3v.textContent = `違反 ${c.warnCount}件`;
+      document.getElementById('kpi3-sub').textContent = `確定 ${c.settledCount}戦 / 全${state.races.length}戦`;
+
+      const k4c = document.getElementById('kpi4-card');
+      const k4b = document.getElementById('kpi4-badge');
+      k4c.classList.toggle('kpi-warn', c.stopLossActive);
+      k4b.className = c.stopLossActive ? 'badge badge-danger' : 'badge badge-ok';
+      k4b.textContent = c.stopLossActive ? 'ストップロス作動' : '20万円解放中';
+      document.getElementById('kpi4-val').textContent = `上限 ${fmtYen(c.effectiveArimaCap)}`;
+      document.getElementById('kpi4-sub').textContent = `有馬以外損益: ${fmtYen(c.preArimaProfit, true)}（-30万基準）`;
+    }
+
+    function catBadge(cat) {
+      if (cat === 'flat_g1') return `<span class="badge badge-flat">平地G1</span>`;
+      if (cat === 'jump_jg1') return `<span class="badge badge-jump">障害J・G1</span>`;
+      if (cat === 'jump_jg23') return `<span class="badge badge-jump">障害重賞</span>`;
+      return `<span class="badge badge-gray">カスタム</span>`;
+    }
+
+    function renderTab1(c) {
+      const chips = [
+        { k: 'all', l: `すべて (${state.races.length})` },
+        { k: 'flat_g1', l: '平地G1' },
+        { k: 'jump_jg1', l: '障害J・G1' },
+        { k: 'jump_jg23', l: '障害J・G2・G3' },
+        { k: 'settled', l: '確定済' },
+        { k: 'warn', l: `ルール警告 (${c.warnCount})` }
+      ];
+      document.getElementById('t1-cat-chips').innerHTML = chips.map(ch => {
+        const cls = t1Filter === ch.k ? (ch.k === 'warn' ? 'active-danger' : ch.k.startsWith('jump') ? 'active-jump' : 'active') : '';
+        return `<button type="button" class="chip ${cls}" onclick="t1Filter='${ch.k}';renderTab1(computeAll());">${ch.l}</button>`;
+      }).join('');
+
+      const q = document.getElementById('t1-search').value.trim().toLowerCase();
+      const list = c.evaluated.filter(r => {
+        if (t1Filter === 'settled' && r.status !== '確定') return false;
+        if (t1Filter === 'warn' && !r.judge.isWarning) return false;
+        if (['flat_g1', 'jump_jg1', 'jump_jg23'].includes(t1Filter) && r.category !== t1Filter) return false;
+        if (q && !`${r.name} ${r.venue} ${r.memo}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('t1-tbody').innerHTML = list.map((r, idx) => {
+        const isSkip = r.status === '見送り';
+        const rowCls = r.judge.isWarning ? 'row-danger' : isSkip ? 'row-skip' : r.attendance === 'arima' ? 'row-arima' : r.surface === '障' ? 'row-jump' : '';
+        const jb = r.judge.code === 'ok' ? '<span class="badge badge-ok">OK</span>'
+          : r.judge.isWarning ? `<span class="badge badge-danger">${esc(r.judge.label)}</span>`
+          : '<span class="text-muted">—</span>';
+
+        return `
+          <tr class="${rowCls}">
+            <td class="tabular-nums text-muted font-semibold">${esc(r.date)}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="font-bold text-navy">${esc(r.name)}</span>
+                ${catBadge(r.category)}
+              </div>
+              <div class="text-muted" style="font-size:10.5px;">${esc(r.venue)}・${esc(r.surface)}${r.dist}m (${esc(r.turn)})</div>
+            </td>
+            <td>
+              <select class="input-sm" onchange="updateRace('${esc(r.id)}','attendance',this.value)">
+                <option value="remote" ${r.attendance === 'remote' ? 'selected' : ''}>非現地</option>
+                <option value="onsite" ${r.attendance === 'onsite' ? 'selected' : ''}>現地</option>
+                <option value="arima" ${r.attendance === 'arima' ? 'selected' : ''}>有馬特例</option>
+              </select>
+            </td>
+            <td>
+              <select class="input-sm" onchange="updateRace('${esc(r.id)}','status',this.value)">
+                <option value="未参加" ${r.status === '未参加' ? 'selected' : ''}>未参加</option>
+                <option value="確定" ${r.status === '確定' ? 'selected' : ''}>確定</option>
+                <option value="見送り" ${r.status === '見送り' ? 'selected' : ''}>見送り</option>
+              </select>
+            </td>
+            <td>
+              <input type="number" min="0" step="1000" value="${r.invest}" ${isSkip ? 'disabled' : ''}
+                class="input-sm input-money tabular-nums ${r.judge.isWarning ? 'over' : ''}"
+                data-col="invest" data-row="${idx}"
+                onkeydown="onEnterNext(event,${idx},'invest')"
+                onchange="updateRace('${esc(r.id)}','invest',this.value)" />
+              <div class="cap-hint tabular-nums ${r.judge.isWarning ? 'over' : ''}">上限 ${fmtYen(r.judge.cap)}</div>
+            </td>
+            <td>
+              <input type="number" min="0" step="100" value="${r.payout}" ${isSkip ? 'disabled' : ''}
+                class="input-sm input-money tabular-nums"
+                data-col="payout" data-row="${idx}"
+                onkeydown="onEnterNext(event,${idx},'payout')"
+                onchange="updateRace('${esc(r.id)}','payout',this.value)" />
+            </td>
+            <td class="text-right tabular-nums font-bold ${r.status !== '確定' ? 'text-muted' : r.net > 0 ? 'text-plus' : r.net < 0 ? 'text-minus' : ''}">
+              ${r.status !== '確定' ? '—' : fmtYen(r.net, true)}
+            </td>
+            <td class="text-right tabular-nums font-semibold">${r.roi === null ? '—' : r.roi.toFixed(1) + '%'}</td>
+            <td class="text-center">${jb}</td>
+            <td><input type="text" class="input-sm" value="${esc(r.memo)}" placeholder="メモ" onchange="updateRace('${esc(r.id)}','memo',this.value)" /></td>
+            <td class="text-center">
+              ${r.isCustom ? `<button type="button" class="btn btn-outline btn-xs" style="color:var(--rose);" onclick="deleteCustomRace('${esc(r.id)}')">削除</button>` : '—'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const sInv = list.reduce((s, r) => s + (r.status === '確定' ? r.invest : 0), 0);
+      const sPay = list.reduce((s, r) => s + (r.status === '確定' ? r.payout : 0), 0);
+      const sNet = sPay - sInv;
+      const sRoi = sInv > 0 ? (sPay / sInv) * 100 : null;
+      document.getElementById('t1-tfoot').innerHTML = `
+        <tr>
+          <td colspan="4">表示中 ${list.length}戦（確定分合計）</td>
+          <td class="text-right tabular-nums">${fmtYen(sInv)}</td>
+          <td class="text-right tabular-nums">${fmtYen(sPay)}</td>
+          <td class="text-right tabular-nums ${sNet > 0 ? 'text-plus' : sNet < 0 ? 'text-minus' : ''}">${fmtYen(sNet, true)}</td>
+          <td class="text-right tabular-nums">${sRoi === null ? '—' : sRoi.toFixed(1) + '%'}</td>
+          <td colspan="3"></td>
+        </tr>
+      `;
+    }
+
+    function onEnterNext(e, row, col) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const next = document.querySelector(`input[data-col="${col}"][data-row="${row + 1}"]`);
+        if (next && !next.disabled) { next.focus(); next.select(); }
+      }
+    }
+
+    function updateRace(id, field, val) {
+      const r = state.races.find(x => x.id === id);
+      if (!r) return;
+      if (field === 'invest' || field === 'payout') {
+        r[field] = toSafeInt(val);
+        if (r.invest > 0 || r.payout > 0) r.status = '確定';
+      } else if (field === 'status') {
+        r.status = val;
+        if (val === '見送り') { r.invest = 0; r.payout = 0; }
+      } else {
+        r[field] = val;
+      }
+      state.isSample = false;
+      saveToLocalStorage(true);
+      refreshAll();
+    }
+
+    function openAddRaceModal() { document.getElementById('add-race-modal').classList.add('open'); }
+    function commitAddCustomRace() {
+      const name = document.getElementById('cr-name').value.trim();
+      if (!name) return showToast('レース名を入力してください', 'warn');
+      const surface = document.getElementById('cr-surface').value;
+      const dist = toSafeInt(document.getElementById('cr-dist').value) || 2000;
+      state.races.push({
+        id: 'c_' + Date.now(),
+        date: document.getElementById('cr-date').value.trim() || '随時',
+        name,
+        category: 'custom',
+        venue: document.getElementById('cr-venue').value.trim() || 'その他',
+        surface,
+        dist,
+        distCat: calcDistCat(surface, dist),
+        turn: document.getElementById('cr-turn').value,
+        season: '秋',
+        attendance: 'remote',
+        status: '未参加',
+        invest: 0, payout: 0, memo: '',
+        isCustom: true
+      });
+      document.getElementById('cr-name').value = '';
+      closeModal('add-race-modal');
+      saveToLocalStorage(true);
+      refreshAll();
+      showToast(`「${name}」を追加しました`);
+    }
+    function deleteCustomRace(id) {
+      state.races = state.races.filter(r => r.id !== id);
+      saveToLocalStorage(true);
+      refreshAll();
+      showToast('カスタムレースを削除しました');
+    }
+
+    // =========================================================================
+    // 7. TAB 2: SVG CHARTS & ZERO-EXTRA-INPUT ADVANCED ANALYTICS
+    // =========================================================================
+    function setScope(sc) {
+      anScope = sc;
+      ['all', 'flat', 'jump'].forEach(k => document.getElementById('sc-' + k).classList.toggle('active', k === sc));
+      renderTab2(computeAll());
+    }
+
+    function renderTab2(c) {
+      const scoped = c.evaluated.filter(r => {
+        if (r.status !== '確定' || (r.invest === 0 && r.payout === 0)) return false;
+        if (anScope === 'flat') return r.category === 'flat_g1';
+        if (anScope === 'jump') return r.surface === '障';
+        return true;
+      });
+
+      renderLineSVG(scoped, c);
+      renderBarSVG(scoped);
+      renderReproducibility(scoped);
+      renderTiltAndStreak(scoped);
+      renderBetSizeROI(scoped);
+      renderCourseAttr(scoped);
+      renderRemainingTarget(c);
+    }
+
+    function renderLineSVG(list, c) {
+      const wrap = document.getElementById('t2-line-svg');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="text-center text-muted" style="padding:32px;">確定レースが登録されると推移グラフが表示されます。</div>`;
+        return;
+      }
+      const startBal = toSafeInt(state.bankroll) + (anScope === 'all' ? c.cfNet : 0);
+      const pts = [{ name: '期首', bal: startBal, inv: 0, pay: 0 }];
+      let ci = 0, cp = 0;
+      list.forEach(r => { ci += r.invest; cp += r.payout; pts.push({ name: r.name, bal: startBal + (cp - ci), inv: ci, pay: cp }); });
+
+      const W = 920, H = 270, padL = 70, padR = 24, padT = 20, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const vals = pts.flatMap(p => [p.bal, p.inv, p.pay, startBal, 0]);
+      const maxV = Math.ceil((Math.max(...vals, 100000) * 1.08) / 50000) * 50000;
+      const minV = Math.floor((Math.min(...vals, 0) * 1.08) / 50000) * 50000;
+      const gx = i => padL + (i / Math.max(1, pts.length - 1)) * plotW;
+      const gy = v => padT + ((maxV - v) / Math.max(1, maxV - minV)) * plotH;
+      const pathOf = k => pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${gx(i).toFixed(1)} ${gy(p[k]).toFixed(1)}`).join(' ');
+
+      let grids = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = minV + ((maxV - minV) * i) / 4;
+        const y = gy(v).toFixed(1);
+        grids += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3" />
+                  <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(v / 10000)}万</text>`;
+      }
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:580px;height:auto;display:block;">
+          ${grids}
+          <line x1="${padL}" y1="${gy(startBal).toFixed(1)}" x2="${W - padR}" y2="${gy(startBal).toFixed(1)}" stroke="#d97706" stroke-dasharray="4,4" stroke-width="1.4" />
+          <path d="${pathOf('inv')}" fill="none" stroke="#64748b" stroke-dasharray="5,3" stroke-width="2" />
+          <path d="${pathOf('pay')}" fill="none" stroke="#059669" stroke-width="2.2" />
+          <path d="${pathOf('bal')}" fill="none" stroke="#14284b" stroke-width="2.8" />
+          ${pts.map((p, i) => {
+            const tip = `${p.name}\n残高: ${fmtYen(p.bal)}\n累計投資: ${fmtYen(p.inv)}\n累計回収: ${fmtYen(p.pay)}`;
+            return `<circle cx="${gx(i).toFixed(1)}" cy="${gy(p.bal).toFixed(1)}" r="4" fill="#14284b" stroke="#fff" stroke-width="1.4"
+              onmousemove="showTip(event,${JSON.stringify(tip).replace(/"/g, '&quot;')})" onmouseleave="hideTip()" />
+              <text x="${gx(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="#475569">${esc(p.name.slice(0, 4))}</text>`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderBarSVG(list) {
+      const wrap = document.getElementById('t2-bar-svg');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="text-center text-muted" style="padding:28px;">確定レースがありません。</div>`;
+        return;
+      }
+      const W = 920, H = 220, padL = 70, padR = 24, padT = 18, padB = 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxAbs = Math.max(20000, ...list.map(r => Math.abs(r.net)));
+      const gy = v => padT + ((maxAbs - v) / (2 * maxAbs)) * plotH;
+      const y0 = gy(0);
+      const bw = Math.max(8, Math.min(38, (plotW / list.length) * 0.64));
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:580px;height:auto;display:block;">
+          <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#475569" stroke-width="1.5" />
+          <text x="${padL - 8}" y="${gy(maxAbs) + 4}" text-anchor="end" font-size="10" fill="#64748b">+${Math.round(maxAbs / 10000)}万</text>
+          <text x="${padL - 8}" y="${y0 + 4}" text-anchor="end" font-size="10" fill="#334155">¥0</text>
+          <text x="${padL - 8}" y="${gy(-maxAbs) + 4}" text-anchor="end" font-size="10" fill="#64748b">-${Math.round(maxAbs / 10000)}万</text>
+          ${list.map((r, i) => {
+            const cx = padL + (i + 0.5) * (plotW / list.length);
+            const h = Math.abs(gy(r.net) - y0);
+            const y = r.net >= 0 ? y0 - h : y0;
+            const tip = `${r.name}\n投資: ${fmtYen(r.invest)}\n回収: ${fmtYen(r.payout)}\n純損益: ${fmtYen(r.net, true)}`;
+            return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="3" fill="${r.net >= 0 ? '#059669' : '#dc2626'}"
+              onmousemove="showTip(event,${JSON.stringify(tip).replace(/"/g, '&quot;')})" onmouseleave="hideTip()" />
+              <text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="9.5" fill="#475569">${esc(r.name.slice(0, 3))}</text>`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderReproducibility(list) {
+      const calcRoi = arr => {
+        const inv = arr.reduce((s, r) => s + r.invest, 0);
+        const pay = arr.reduce((s, r) => s + r.payout, 0);
+        return inv > 0 ? (pay / inv) * 100 : null;
+      };
+      const allRoi = calcRoi(list);
+      const byPayDesc = [...list].sort((a, b) => b.payout - a.payout);
+      const ex1Roi = calcRoi(byPayDesc.slice(1));
+      const ex2Roi = calcRoi(byPayDesc.slice(2));
+      const rois = list.filter(r => r.roi !== null).map(r => r.roi).sort((a, b) => a - b);
+      const median = rois.length ? (rois.length % 2 ? rois[Math.floor(rois.length / 2)] : (rois[rois.length / 2 - 1] + rois[rois.length / 2]) / 2) : null;
+      const gp = list.filter(r => r.net > 0).reduce((s, r) => s + r.net, 0);
+      const gl = Math.abs(list.filter(r => r.net < 0).reduce((s, r) => s + r.net, 0));
+      const pf = gl > 0 ? (gp / gl).toFixed(2) : (gp > 0 ? '∞' : '—');
+
+      document.getElementById('an-repro-grid').innerHTML = `
+        <div class="stat-box"><div class="sl">全体 ROI</div><div class="sv tabular-nums">${allRoi === null ? '—' : allRoi.toFixed(1) + '%'}</div><div class="ss">確定 ${list.length}戦</div></div>
+        <div class="stat-box"><div class="sl">最大払戻1戦除外 ROI</div><div class="sv tabular-nums">${ex1Roi === null ? '—' : ex1Roi.toFixed(1) + '%'}</div><div class="ss">${byPayDesc[0] ? '除外: ' + esc(byPayDesc[0].name) : '—'}</div></div>
+        <div class="stat-box"><div class="sl">上位2戦除外 ROI</div><div class="sv tabular-nums">${ex2Roi === null ? '—' : ex2Roi.toFixed(1) + '%'}</div><div class="ss">底堅さ指標</div></div>
+        <div class="stat-box"><div class="sl">レース別ROI中央値 / PF</div><div class="sv tabular-nums">${median === null ? '—' : median.toFixed(0) + '%'} / ${pf}</div><div class="ss">プロフィットファクター</div></div>
+      `;
+    }
+
+    function renderTiltAndStreak(list) {
+      let afterLossBets = [], normalBets = [];
+      let curStreak = 0, maxStreak = 0;
+      let peak = 0, bal = 0, maxDD = 0, curDDLen = 0, maxDDLen = 0;
+
+      list.forEach((r, i) => {
+        if (i > 0 && list[i - 1].payout === 0) afterLossBets.push(r.invest);
+        else normalBets.push(r.invest);
+
+        if (r.payout === 0) { curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
+        else curStreak = 0;
+
+        bal += r.net;
+        if (bal >= peak) { peak = bal; curDDLen = 0; }
+        else {
+          curDDLen++;
+          if (curDDLen > maxDDLen) maxDDLen = curDDLen;
+          if (peak - bal > maxDD) maxDD = peak - bal;
+        }
+      });
+
+      const avgAfterLoss = afterLossBets.length ? afterLossBets.reduce((a, b) => a + b, 0) / afterLossBets.length : 0;
+      const avgNormal = normalBets.length ? normalBets.reduce((a, b) => a + b, 0) / normalBets.length : 0;
+      const diffPct = avgNormal > 0 ? ((avgAfterLoss - avgNormal) / avgNormal) * 100 : 0;
+      const isTilt = afterLossBets.length > 0 && diffPct > 20;
+
+      const tb = document.getElementById('an-tilt-badge');
+      tb.className = isTilt ? 'badge badge-danger' : 'badge badge-ok';
+      tb.textContent = isTilt ? `⚠ ティルト注意 (+${diffPct.toFixed(0)}%)` : '規律安定';
+
+      document.getElementById('an-tilt-grid').innerHTML = `
+        <div class="stat-box"><div class="sl">不的中直後の次戦平均投資</div><div class="sv tabular-nums ${isTilt ? 'text-minus' : ''}">${afterLossBets.length ? fmtYen(avgAfterLoss) : '—'}</div><div class="ss">通常比 ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%</div></div>
+        <div class="stat-box"><div class="sl">通常時 平均投資額</div><div class="sv tabular-nums">${normalBets.length ? fmtYen(avgNormal) : '—'}</div><div class="ss">対象 ${normalBets.length}戦</div></div>
+        <div class="stat-box"><div class="sl">最大連敗数（払戻0円）</div><div class="sv tabular-nums">${maxStreak} 連敗</div><div class="ss">メンタル耐性指標</div></div>
+        <div class="stat-box"><div class="sl">最大ドローダウン / 回復戦数</div><div class="sv tabular-nums text-minus">${maxDD > 0 ? '-' + fmtYen(maxDD) : '¥0'}</div><div class="ss">最長水面下 ${maxDDLen}戦</div></div>
+      `;
+    }
+
+    function renderRoiBarCell(roi) {
+      if (roi === null) return '—';
+      const w = Math.min(100, (roi / 200) * 100);
+      const col = roi >= 100 ? '#059669' : '#14284b';
+      return `<div class="bar-track"><div class="bar-val" style="width:${w.toFixed(1)}%;background:${col};"></div></div>`;
+    }
+
+    function renderBetSizeROI(list) {
+      const buckets = [
+        { label: '〜10,000円', fn: r => r.invest > 0 && r.invest <= 10000 },
+        { label: '10,001〜20,000円', fn: r => r.invest > 10000 && r.invest <= 20000 },
+        { label: '20,001〜50,000円', fn: r => r.invest > 20000 && r.invest <= 50000 },
+        { label: '50,001円〜', fn: r => r.invest > 50000 }
+      ];
+      document.getElementById('an-size-tbody').innerHTML = buckets.map(b => {
+        const arr = list.filter(b.fn);
+        const inv = arr.reduce((s, r) => s + r.invest, 0);
+        const pay = arr.reduce((s, r) => s + r.payout, 0);
+        const net = pay - inv;
+        const roi = inv > 0 ? (pay / inv) * 100 : null;
+        return `
+          <tr>
+            <td class="font-bold text-navy">${b.label}</td>
+            <td class="text-right tabular-nums">${arr.length}戦</td>
+            <td class="text-right tabular-nums">${fmtYen(inv)}</td>
+            <td class="text-right tabular-nums">${fmtYen(pay)}</td>
+            <td class="text-right tabular-nums font-bold ${net > 0 ? 'text-plus' : net < 0 ? 'text-minus' : ''}">${arr.length ? fmtYen(net, true) : '—'}</td>
+            <td class="text-right tabular-nums font-bold">${roi === null ? '—' : roi.toFixed(1) + '%'}</td>
+            <td>${renderRoiBarCell(roi)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCourseAttr(list) {
+      const tabs = [
+        { k: 'venue', l: '競馬場別', fn: r => r.venue },
+        { k: 'surface', l: '芝・ダ・障害', fn: r => r.surface === '芝' ? '芝' : r.surface === 'ダ' ? 'ダート' : '障害' },
+        { k: 'distCat', l: '距離別', fn: r => r.distCat },
+        { k: 'turn', l: '左右回り', fn: r => r.turn + '回り' },
+        { k: 'attendance', l: '参戦区分', fn: r => r.attendance === 'onsite' ? '現地' : r.attendance === 'arima' ? '有馬特例' : '非現地' },
+        { k: 'season', l: '春秋別', fn: r => r.season + 'シーズン' }
+      ];
+      document.getElementById('an-attr-tabs').innerHTML = tabs.map(t =>
+        `<button type="button" class="seg-btn ${anAttrTab === t.k ? 'active' : ''}" onclick="anAttrTab='${t.k}';renderTab2(computeAll());">${t.l}</button>`
+      ).join('');
+
+      const active = tabs.find(t => t.k === anAttrTab) || tabs[0];
+      const map = new Map();
+      list.forEach(r => {
+        const key = active.fn(r);
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(r);
+      });
+
+      const rows = Array.from(map.entries()).map(([k, arr]) => {
+        const inv = arr.reduce((s, r) => s + r.invest, 0);
+        const pay = arr.reduce((s, r) => s + r.payout, 0);
+        const net = pay - inv;
+        const roi = inv > 0 ? (pay / inv) * 100 : null;
+        return { k, n: arr.length, inv, pay, net, roi };
+      }).sort((a, b) => (b.roi || 0) - (a.roi || 0));
+
+      document.getElementById('an-attr-tbody').innerHTML = rows.length ? rows.map(g => `
+        <tr>
+          <td class="font-bold text-navy">${esc(g.k)}</td>
+          <td class="text-right tabular-nums">${g.n}戦</td>
+          <td class="text-right tabular-nums">${fmtYen(g.inv)}</td>
+          <td class="text-right tabular-nums">${fmtYen(g.pay)}</td>
+          <td class="text-right tabular-nums font-bold ${g.net > 0 ? 'text-plus' : g.net < 0 ? 'text-minus' : ''}">${fmtYen(g.net, true)}</td>
+          <td class="text-right tabular-nums font-bold">${g.roi === null ? '—' : g.roi.toFixed(1) + '%'}</td>
+          <td>${renderRoiBarCell(g.roi)}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" class="text-center text-muted" style="padding:20px;">確定データがありません。</td></tr>`;
+    }
+
+    function renderRemainingTarget(c) {
+      const remRaces = c.evaluated.filter(r => r.status === '未参加' && r.judge.allowed);
+      const remBudget = remRaces.reduce((s, r) => s + r.judge.cap, 0);
+      const projTotalInv = c.totalInvest + remBudget;
+
+      document.getElementById('an-remain-summary').innerHTML =
+        `残り未開催の対象レース: <strong>${remRaces.length}戦</strong> ／ 残り最大予算枠目安: <strong class="tabular-nums">${fmtYen(remBudget)}</strong>（年間想定総投資: <span class="tabular-nums">${fmtYen(projTotalInv)}</span>）`;
+
+      document.getElementById('an-remain-grid').innerHTML = [100, 120, 140].map(targetRoi => {
+        const targetPay = Math.round(projTotalInv * (targetRoi / 100));
+        const needPay = Math.max(0, targetPay - c.totalPayout);
+        const reqRoi = remBudget > 0 ? (needPay / remBudget) * 100 : 0;
+        return `
+          <div class="stat-box">
+            <div class="sl">年間 ROI ${targetRoi}% 着地ライン</div>
+            <div class="sv tabular-nums ${reqRoi <= 100 ? 'text-plus' : 'text-navy'}">残り必要ROI ${remBudget > 0 ? reqRoi.toFixed(1) + '%' : '—'}</div>
+            <div class="ss tabular-nums">残り必要回収額: ${fmtYen(needPay)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. TAB 3 & TAB 4
+    // =========================================================================
+    function renderTab3(c) {
+      document.getElementById('t3-bankroll').value = state.bankroll;
+      document.getElementById('t3-cf-badge').textContent = `入出金差引 ${fmtYen(c.cfNet, true)}`;
+      const tb = document.getElementById('t3-cf-tbody');
+      tb.innerHTML = state.cashflows.length ? state.cashflows.map((cf, i) => `
+        <tr>
+          <td class="tabular-nums">${esc(cf.date)}</td>
+          <td><span class="badge ${cf.type === 'deposit' ? 'badge-ok' : 'badge-warn'}">${cf.type === 'deposit' ? '追加入金' : '利益出金'}</span></td>
+          <td class="text-right tabular-nums font-bold">${cf.type === 'deposit' ? '+' : '-'}${fmtYen(cf.amount)}</td>
+          <td>${esc(cf.memo || '')}</td>
+          <td class="text-center"><button type="button" class="btn btn-outline btn-xs" style="color:var(--rose);" onclick="deleteCashflow(${i})">削除</button></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" class="text-center text-muted" style="padding:18px;">入出金履歴はありません。</td></tr>`;
+      renderSimulator();
+    }
+
+    function saveBankroll() {
+      state.bankroll = toSafeInt(document.getElementById('t3-bankroll').value);
+      saveToLocalStorage(true);
+      refreshAll();
+    }
+    function addCashflow(e) {
+      e.preventDefault();
+      const amount = toSafeInt(document.getElementById('cf-amt').value);
+      if (amount <= 0) return;
+      state.cashflows.push({
+        date: document.getElementById('cf-date').value || '2026-01-01',
+        type: document.getElementById('cf-type').value,
+        amount,
+        memo: document.getElementById('cf-memo').value.trim()
+      });
+      document.getElementById('cf-amt').value = '';
+      document.getElementById('cf-memo').value = '';
+      saveToLocalStorage(true);
+      refreshAll();
+      showToast('入出金を記録しました');
+    }
+    function deleteCashflow(i) {
+      state.cashflows.splice(i, 1);
+      saveToLocalStorage(true);
+      refreshAll();
+    }
+
+    function renderSimulator() {
+      const onsite = Number(document.getElementById('sim-onsite').value) || 0;
+      const remA = Number(document.getElementById('sim-remote').value) || 0;
+      const onsA = Number(document.getElementById('sim-onsite-a').value) || 0;
+      const ariA = Number(document.getElementById('sim-arima').value) || 0;
+      const roi = Number(document.getElementById('sim-roi').value) || 100;
+
+      const base = 23 + (state.rules.allowJumpJG1 ? 2 : 0);
+      const remoteCnt = Math.max(0, base - onsite);
+      const total = remoteCnt * remA + onsite * onsA + ariA;
+      const pay = Math.round(total * (roi / 100));
+      const prof = pay - total;
+
+      document.getElementById('sim-onsite-v').textContent = `${onsite} 回`;
+      document.getElementById('sim-remote-v').textContent = fmtYen(remA);
+      document.getElementById('sim-onsite-a-v').textContent = fmtYen(onsA);
+      document.getElementById('sim-arima-v').textContent = fmtYen(ariA);
+      document.getElementById('sim-roi-v').textContent = `${roi}%`;
+
+      document.getElementById('sim-total').textContent = fmtYen(total);
+      document.getElementById('sim-detail').textContent = `非現地${remoteCnt}戦 + 現地${onsite}戦 + 有馬1戦`;
+      const pe = document.getElementById('sim-profit');
+      pe.textContent = fmtYen(prof, true);
+      pe.className = `sv tabular-nums ${prof >= 0 ? 'text-plus' : 'text-minus'}`;
+      document.getElementById('sim-pay').textContent = `想定回収額: ${fmtYen(pay)}`;
+
+      document.getElementById('sim-table-body').innerHTML = [80, 100, 120, 140].map(r => {
+        const p = Math.round(total * (r / 100));
+        const n = p - total;
+        return `<tr><td class="font-bold">ROI ${r}%</td><td class="text-right tabular-nums">${fmtYen(p)}</td><td class="text-right tabular-nums font-bold ${n >= 0 ? 'text-plus' : 'text-minus'}">${fmtYen(n, true)}</td></tr>`;
+      }).join('');
+    }
+
+    function renderTab4(c) {
+      const rl = state.rules;
+      const panel = document.getElementById('t4-stoploss-panel');
+      const margin = c.preArimaProfit - rl.stopLossThreshold;
+      const pct = Math.max(0, Math.min(100, (margin / Math.abs(rl.stopLossThreshold)) * 100));
+
+      if (c.stopLossActive) {
+        panel.style.background = 'var(--rose-bg)';
+        panel.style.borderColor = 'var(--rose-border)';
+        panel.innerHTML = `<div class="font-bold text-minus" style="font-size:15px;">⚠ ストップロス作動中：有馬記念上限を ${fmtYen(rl.arimaStopLossCap)} へ自動引下げ</div>
+          <div style="font-size:12px;margin-top:4px;color:#991b1b;">有馬以外の累計純損益: <strong class="tabular-nums">${fmtYen(c.preArimaProfit, true)}</strong>（基準 -300,000円を下回っています）</div>`;
+      } else {
+        panel.style.background = 'var(--emerald-bg)';
+        panel.style.borderColor = 'var(--emerald-border)';
+        panel.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <strong class="text-plus" style="font-size:15px;">有馬記念 200,000円特例枠：解放中</strong>
+          <span class="badge badge-ok tabular-nums">ストップロスまで余裕 ${fmtYen(margin)}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%;background:var(--emerald);"></div></div>`;
+      }
+
+      document.getElementById('rl-jg1').checked = !!rl.allowJumpJG1;
+      document.getElementById('rl-jg23').checked = !!rl.allowJumpJG23;
+      document.getElementById('rl-custom').checked = !!rl.allowCustom;
+      document.getElementById('rl-jg23-cap').value = rl.jumpJG23Cap;
+      document.getElementById('rl-custom-cap').value = rl.customCap;
+    }
+
+    function saveRules() {
+      state.rules.allowJumpJG1 = document.getElementById('rl-jg1').checked;
+      state.rules.allowJumpJG23 = document.getElementById('rl-jg23').checked;
+      state.rules.allowCustom = document.getElementById('rl-custom').checked;
+      state.rules.jumpJG23Cap = toSafeInt(document.getElementById('rl-jg23-cap').value);
+      state.rules.customCap = toSafeInt(document.getElementById('rl-custom-cap').value);
+      saveToLocalStorage(true);
+      refreshAll();
+      showToast('ルール設定を更新しました');
+    }
+
+    function resetRules() {
+      state.rules = { ...DEFAULT_RULES };
+      saveToLocalStorage(true);
+      refreshAll();
+      showToast('初期ルールに戻しました');
+    }
+
+    // =========================================================================
+    // 9. SYNC MODAL, RESTORE, JSON / CSV & MODALS
+    // =========================================================================
+    function openSyncModal() {
+      const code = encodeStateToCode(state);
+      const url = getShareUrl();
+      document.getElementById('sync-code-display').textContent = code;
+      document.getElementById('sync-code-len').textContent = `${code.length}文字`;
+      document.getElementById('sync-url-display').textContent = url;
+      document.getElementById('auto-hash-toggle').checked = !!state.autoHashSync;
+      document.getElementById('restore-code-input').value = '';
+      document.getElementById('restore-preview-box').classList.add('hidden');
+      document.getElementById('restore-exec-btn').disabled = true;
+      decodedRestoreCandidate = null;
+      document.getElementById('sync-modal').classList.add('open');
+    }
+
+    function previewRestoreCode() {
+      const val = document.getElementById('restore-code-input').value.trim();
+      const box = document.getElementById('restore-preview-box');
+      const btn = document.getElementById('restore-exec-btn');
+      if (!val) {
+        box.classList.add('hidden');
+        btn.disabled = true;
+        decodedRestoreCandidate = null;
+        return;
+      }
+      try {
+        const st = decodeCodeToState(val);
+        if (!st) throw new Error();
+        const c = computeAll(st);
+        decodedRestoreCandidate = st;
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="alert alert-ok tabular-nums"><strong>正常なコードです：</strong>確定${c.settledCount}戦 ／ 総投資${fmtYen(c.totalInvest)} ／ 総回収${fmtYen(c.totalPayout)} ／ 純損益${fmtYen(c.netProfit, true)} ／ バンクロール元本${fmtYen(st.bankroll)}</div>`;
+        btn.disabled = false;
+      } catch {
+        decodedRestoreCandidate = null;
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="alert alert-danger">復元コードの形式が正しくありません（<code>K26:...</code> の全文を貼り付けてください）。</div>`;
+        btn.disabled = true;
+      }
+    }
+
+    function executeRestoreCode() {
+      if (!decodedRestoreCandidate) return;
+      state = decodedRestoreCandidate;
+      decodedRestoreCandidate = null;
+      hasUnsavedBackup = false;
+      saveToLocalStorage(false);
+      closeModal('sync-modal');
+      refreshAll();
+      showToast('復元コードからデータを復元しました');
+    }
+
+    function toggleAutoHashSync(checked) {
+      state.autoHashSync = checked;
+      saveToLocalStorage(false);
+      if (!checked) {
+        try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch {}
+      }
+      showToast(checked ? 'URLハッシュ自動同期をONにしました' : 'URLハッシュ自動同期をOFFにしました');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'keiba_2026_asset_backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      hasUnsavedBackup = false;
+      updateSaveStatusUI();
+      showToast('JSONバックアップを書出しました');
+    }
+
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          const clean = makeCleanState(false);
+          if (Array.isArray(p.bets) && p.bets.length > 0) {
+            const agg = new Map();
+            p.bets.forEach(b => {
+              const rid = b.raceId;
+              if (!rid) return;
+              const inv = toSafeInt(b.amount ?? b.stake);
+              let pay = 0;
+              if (b.status === 'hit' || b.status === '的中') pay = toSafeInt(b.payout ?? b.actualPayout);
+              else if (b.status === 'refund' || b.status === '返還') pay = inv;
+              const cur = agg.get(rid) || { invest: 0, payout: 0 };
+              cur.invest += inv; cur.payout += pay;
+              agg.set(rid, cur);
+            });
+            clean.races.forEach(r => {
+              if (agg.has(r.id)) {
+                r.invest = agg.get(r.id).invest;
+                r.payout = agg.get(r.id).payout;
+                r.status = '確定';
+              }
+            });
+            state = clean;
+          } else if (Array.isArray(p.races)) {
+            state = { ...clean, ...p, isSample: false, rules: { ...DEFAULT_RULES, ...(p.rules || {}) } };
+          } else throw new Error();
+          saveToLocalStorage(false);
+          closeModal('sync-modal');
+          refreshAll();
+          showToast('JSONデータを読み込みました');
+        } catch {
+          showToast('JSONの形式が正しくありません', 'danger');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const c = computeAll();
+      const header = ['開催日', 'レース名', '区分', '競馬場', '馬場', '距離', '回り', '参戦区分', '状態', '投資額', '回収額', '純損益', 'ROI(%)', 'ルール判定', 'メモ'];
+      const lines = [header.join(',')];
+      c.evaluated.forEach(r => {
+        lines.push([
+          r.date, r.name, r.category, r.venue, r.surface, r.dist, r.turn,
+          r.attendance, r.status, r.invest, r.payout, r.net,
+          r.roi === null ? '' : r.roi.toFixed(1), r.judge.label, r.memo || ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'keiba_2026_asset_ledger.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV（UTF-8 BOM付）を書出しました');
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`.tab-btn[data-tab="${id}"]`).classList.add('active');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openConfirmModal(type) {
+      pendingConfirm = type;
+      const t = document.getElementById('cm-title');
+      const d = document.getElementById('cm-desc');
+      const b = document.getElementById('cm-btn');
+      if (type === 'resetProd') {
+        t.textContent = '全記録をクリアして本番開始';
+        d.textContent = '全レースの投資額・回収額を0円（未参加）にリセットし、サンプル表示を解除します。よろしいですか？';
+        b.className = 'btn btn-danger';
+        b.textContent = '本番用にリセット';
+      } else if (type === 'loadSample') {
+        t.textContent = 'サンプルデータ再読込';
+        d.textContent = '2026年春のサンプル実績データを再読込します（現在の入力は上書きされます）。よろしいですか？';
+        b.className = 'btn btn-gold';
+        b.textContent = 'サンプルを再読込';
+      }
+      document.getElementById('confirm-modal').classList.add('open');
+    }
+
+    function executeConfirm() {
+      if (pendingConfirm === 'resetProd') {
+        state = makeCleanState(false);
+        saveToLocalStorage(true);
+        closeModal('sync-modal');
+        refreshAll();
+        showToast('全記録をリセットしました（本番利用開始）');
+      } else if (pendingConfirm === 'loadSample') {
+        state = makeSampleState();
+        saveToLocalStorage(false);
+        closeModal('sync-modal');
+        refreshAll();
+        showToast('サンプルデータを再読込しました');
+      }
+      closeModal('confirm-modal');
+      pendingConfirm = null;
+    }
+
+    function refreshAll() {
+      const c = computeAll();
+      renderHeader(c);
+      renderTab1(c);
+      renderTab2(c);
+      renderTab3(c);
+      renderTab4(c);
+      updateSaveStatusUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('cf-date').value = new Date().toISOString().slice(0, 10);
+      initAppState();
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
